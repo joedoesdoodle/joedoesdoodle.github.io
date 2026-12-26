@@ -48,7 +48,7 @@
 }
 html {
   scroll-behavior: smooth;
-  background: var(--red);
+  background: var(--bg);
 }
 body {
   margin: 0;
@@ -56,8 +56,8 @@ body {
   display: flex;
   flex-direction: column;
   font: 13px/1.25 var(--sans);
-  color: #050505;
-  background: var(--red);
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 main {
@@ -70,7 +70,7 @@ a {
 }
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--fg);
   outline-offset: 3px;
 }
 .skip-link {
@@ -96,8 +96,8 @@ button:focus-visible {
   gap: 8px;
   min-height: 72px;
   padding: 12px var(--page-pad);
-  background: var(--red);
-  color: var(--white);
+  background: var(--bg);
+  color: var(--fg);
   font-size: 12px;
   font-weight: 500;
   transition:
@@ -192,7 +192,7 @@ button:focus-visible {
   gap: 12px 32px;
   padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0px));
   background: var(--white);
-  color: #111;
+  color: var(--footer);
   font-size: 14px;
 }
 .site-footer a {
@@ -237,7 +237,7 @@ button:focus-visible {
 /* 5. Accueil */
 .hero {
   padding: clamp(94px, 9.2vw, 138px) var(--gutter) 10px;
-  color: var(--white);
+  color: var(--fg);
 }
 .intro {
   max-width: 1320px;
@@ -288,7 +288,7 @@ button:focus-visible {
 }
 .work {
   padding: 18px var(--gutter) 30px;
-  color: var(--white);
+  color: var(--fg);
 }
 .work h2 {
   margin: 0 0 clamp(24px, 2.4vw, 40px);
@@ -389,8 +389,8 @@ button:focus-visible {
 .marquee {
   overflow: hidden;
   padding-top: 72px;
-  border-bottom: 1px solid var(--white);
-  color: var(--white);
+  border-bottom: 1px solid var(--fg);
+  color: var(--fg);
 }
 .marquee-track {
   display: flex;
@@ -476,7 +476,7 @@ button:focus-visible {
 }
 .detail-main .back-link {
   margin-top: 35px;
-  color: var(--white);
+  color: var(--fg);
 }
 .media-placeholder {
   padding: 15px;
@@ -534,8 +534,8 @@ button:focus-visible {
   height: 55px;
   border: 0;
   border-radius: 50%;
-  background: var(--white);
-  color: #111;
+  background: var(--arrow);
+  color: var(--arrow-icon);
   font-size: 25px;
   cursor: pointer;
   transition:
@@ -569,7 +569,7 @@ button:focus-visible {
 .contact-main,
 .request-main {
   padding: clamp(110px, 14vw, 190px) var(--page-pad) 80px;
-  color: var(--white);
+  color: var(--fg);
 }
 .contact-main .eyebrow,
 .request-main .eyebrow {
@@ -642,11 +642,11 @@ button:focus-visible {
   width: 100%;
   padding: 13px 0;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid var(--fg);
   border-radius: 0;
   outline: none;
   background: none;
-  color: var(--white);
+  color: var(--fg);
   font: 500 17px var(--sans);
 }
 .contact-form input:focus,
@@ -654,7 +654,7 @@ button:focus-visible {
   border-bottom-width: 3px;
 }
 .contact-form ::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--hint);
 }
 .contact-form .message-field,
 .contact-form button {
@@ -663,15 +663,15 @@ button:focus-visible {
 .contact-form button {
   justify-self: start;
   padding: 16px 22px;
-  border: 1px solid var(--white);
-  background: var(--white);
-  color: var(--red);
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--on-fg);
   font: 600 14px var(--sans);
   cursor: pointer;
 }
 .contact-form button:hover {
   background: none;
-  color: var(--white);
+  color: var(--fg);
 }
 .contact-form button:disabled {
   opacity: 0.6;
@@ -723,7 +723,7 @@ button:focus-visible {
     border: 1px solid currentColor;
     border-radius: 4px;
     background: none;
-    color: var(--white);
+    color: var(--fg);
     font: 600 14px var(--sans);
     cursor: pointer;
   }
@@ -747,15 +747,10 @@ button:focus-visible {
     right: 12px;
     gap: 0;
     padding: 8px 20px;
-    background: #9e120d;
-    border: 2px solid #fff;
+    background: var(--panel);
+    border: 2px solid var(--panel-edge);
     border-radius: 10px;
     box-shadow: 0 16px 36px rgba(40, 0, 0, 0.35);
-    color: #fff;
-  }
-  [data-theme='light'].js .site-header.menu-open nav {
-    background: #fff;
-    border-color: var(--fg);
     color: var(--fg);
   }
   .js .menu-toggle {
@@ -967,44 +962,6 @@ a:focus-visible .roll span {
   background: linear-gradient(90deg, currentColor 50%, transparent 0);
   transition: rotate 0.5s var(--ease);
 }
-[data-theme='light'] .theme-toggle span {
-  rotate: 180deg;
-}
-
-/* 13. Mode clair : modifier les couleurs ici */
-:root {
-  --bg: var(--red);
-  --fg: #fff;
-}
-:root[data-theme='light'] {
-  --bg: #fbf3f0;
-  --fg: #c4170f;
-}
-html[data-theme='light'],
-[data-theme='light'] :is(body, .site-header) {
-  background: var(--bg);
-}
-[data-theme='light'] :is(.site-header, .hero, .work, .marquee, .contact-main, .request-main),
-[data-theme='light'] :is(.menu-toggle, .contact-form input, .contact-form textarea),
-[data-theme='light'] .detail-main .back-link {
-  color: var(--fg);
-}
-[data-theme='light'] .marquee {
-  border-color: var(--fg);
-}
-[data-theme='light'] .contact-form :is(input, textarea) {
-  border-color: var(--fg);
-}
-[data-theme='light'] .contact-form ::placeholder {
-  color: #8a5a55;
-}
-[data-theme='light'] .contact-form button {
-  background: var(--fg);
-  color: #fff;
-}
-[data-theme='light'] :is(a, button):focus-visible {
-  outline-color: var(--fg);
-}
 
 /* 14. Logos en haut à droite */
 .social-icon svg {
@@ -1038,9 +995,6 @@ html[data-theme='light'],
   .theme-toggle:hover span {
     rotate: 180deg;
   }
-  [data-theme='light'] .theme-toggle:hover span {
-    rotate: 360deg;
-  }
 }
 @media (max-width: 360px) {
   .site-header {
@@ -1066,15 +1020,6 @@ html[data-theme='light'],
   }
 }
 /* Mode clair : texte rouge sur toutes les pages */
-[data-theme='light'] body,
-[data-theme='light'] .site-footer,
-[data-theme='light'] .detail-main .back-link {
-  color: var(--fg);
-}
-[data-theme='light'] .flip-arrow {
-  background: var(--fg);
-  color: #fff;
-}
 /* Numéro flouté et mention sous le numéro */
 .blurred-number {
   filter: blur(0.09em);
@@ -1107,4 +1052,46 @@ body:not(:has(.about)) .site-footer {
 }
 .site-footer .rights {
   font-size: 11px;
+}
+
+/* 16. Thèmes : toutes les couleurs qui changent sont ici */
+/* Crème et rouge : le thème de base */
+:root {
+  --bg: #fbf3f0;
+  --fg: #c4170f;
+  --text: #c4170f;
+  --footer: #c4170f;
+  --on-fg: #fff;
+  --hint: #8a5a55;
+  --arrow: #c4170f;
+  --arrow-icon: #fff;
+  --panel: #fff;
+  --panel-edge: #c4170f;
+}
+/* Rouge : activé avec le bouton soleil */
+:root[data-theme='red'] {
+  --bg: var(--red);
+  --fg: #fff;
+  --text: #050505;
+  --footer: #111;
+  --on-fg: var(--red);
+  --hint: rgba(255, 255, 255, 0.7);
+  --arrow: #fff;
+  --arrow-icon: #111;
+  --panel: #9e120d;
+  --panel-edge: #fff;
+}
+.theme-toggle span {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+}
+.theme-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+[data-theme='red'] .theme-toggle span {
+  rotate: 180deg;
 }

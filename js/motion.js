@@ -19,12 +19,14 @@
 
   // 2. Mode clair / sombre
   const root = document.documentElement;
-  const theme = make('button', 'theme-toggle', '<span></span>');
+  const theme = make('button', 'theme-toggle', '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6 6 6M18 18l1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="6.5" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M12 5.5a6.5 6.5 0 0 1 0 13z" fill="#111"/></svg></span>');
   theme.type = 'button';
-  const label = () =>
-    theme.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to red mode' : 'Switch to light mode');
+  const label = () => {
+    theme.title = root.dataset.theme === 'red' ? 'Switch to light mode' : 'Switch to red mode';
+    theme.setAttribute('aria-label', theme.title);
+  };
   theme.addEventListener('click', () => {
-    window.saveTheme(root.dataset.theme === 'light' ? 'red' : 'light');
+    window.saveTheme(root.dataset.theme === 'red' ? 'light' : 'red');
     label();
   });
   label();
