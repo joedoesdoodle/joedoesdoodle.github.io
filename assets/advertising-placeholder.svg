@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<rect width="900" height="600" fill="#35130e"/>
+<g opacity=".25" stroke="#ff8b2e" stroke-width="3">
+<path d="M0 500L250 100L470 510L700 80L900 430"/>
+<path d="M80 0L360 600M520 0L760 600"/>
+</g>
+<text x="450" y="315" text-anchor="middle" fill="#ff8b2e" font-family="Arial,sans-serif" font-weight="700" font-size="54">ADVERTISEMENT</text>
+</svg>

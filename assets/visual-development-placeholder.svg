@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<rect width="900" height="600" fill="#1b1b1b"/>
+<circle cx="640" cy="250" r="150" fill="#6c422e"/>
+<circle cx="640" cy="250" r="105" fill="#b17845" opacity=".55"/>
+<circle cx="640" cy="250" r="60" fill="#e3b27b" opacity=".45"/>
+<text x="80" y="510" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="48">VISUAL DEVELOPMENT</text>
+</svg>
