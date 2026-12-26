@@ -1,7 +1,10 @@
 // Animations du site. Réglages faciles à modifier ci-dessous.
 (() => {
   const GRAVITY = 0.075; // défilement : plus petit = plus « lunaire » (0.05 à 0.15)
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Aperçu malgré le réglage système : ouvrir index.html?animations=on (off pour annuler)
+  const calm =
+    !document.documentElement.classList.contains('force-motion') &&
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const make = (tag, className, html = '') => {
     const el = document.createElement(tag);
@@ -21,8 +24,7 @@
   const label = () =>
     theme.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to red mode' : 'Switch to light mode');
   theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    window.saveTheme(root.dataset.theme === 'light' ? 'red' : 'light');
     label();
   });
   label();
@@ -62,7 +64,7 @@
       });
     });
     const blocks = document.querySelectorAll(
-      '.intro p, .hero-media, .caption, .work-card, .story-card, .portrait-wrap, .contact-kicker, .contact-email, .call-label, .phone-link, .contact-note, .request-intro, .contact-form, .media-placeholder, .flip-viewer'
+      '.about-copy p, .intro p, .hero-media, .caption, .work-card, .story-card, .portrait-wrap, .contact-kicker, .contact-email, .call-label, .phone-link, .contact-note, .request-intro, .contact-form, .media-placeholder, .flip-viewer'
     );
     blocks.forEach(block => {
       block.classList.add('rv');
